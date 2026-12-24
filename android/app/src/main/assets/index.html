@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: wss:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
+<title>Ponte Remoto</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mark" viewBox="0 0 108 60"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="7" d="M24 51a30 38 0 0 1 60 0M10 51h88"/><path stroke-width="4" d="M39 24v26M54 15v35M69 24v26"/></g></symbol>
+<symbol id="i-kbd" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M18 10h.01M7 14h10"/></symbol>
+<symbol id="i-mon" viewBox="0 0 24 24"><path d="M2 5h12v9H2zM17 8h5v9H11v-3M6 18h4M8 14v4"/></symbol>
+<symbol id="i-pcs" viewBox="0 0 24 24"><path d="M3 4h7v16H3zM14 4h7v16h-7M5.5 8h2M16.5 8h2M5.5 11h2M16.5 11h2"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><path d="M5 3l6.5 16 2.3-6.7L20.5 10z"/></symbol>
+<symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 12V5.500a1.5 1.5 0 0 1 3 0V11l5 1.2c1.300.3 2 1.2 1.800 2.500L18 20h-7l-4.5-5.500c-.8-1 .6-2.400 1.700-1.600z"/></symbol>
+<symbol id="i-cmd" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="i-dir" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-keys" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 15V9M8 9h3.5M8 12h3M8 15h3.5M15 10l2 2-2 2"/></symbol>
+</defs></svg>
+
+<main id="home">
+  <header><svg class="mark"><use href="#i-mark"/></svg><h1>Ponte Remoto</h1></header>
+  <section id="saved" hidden><h2>I tuoi PC</h2><ul id="list"></ul></section>
+  <form id="form" autocomplete="off">
+    <h2 id="formTitle">Collega un PC</h2>
+    <p class="hint">Apri Ponte Remoto sul PC e copia qui i due codici.</p>
+    <label>ID del PC<input id="fid" inputmode="numeric" placeholder="123 456 789" maxlength="11" required></label>
+    <label>Password<input id="fpw" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="abcd-efgh-jkmn" maxlength="14" required></label>
+    <label>Nome (facoltativo)<input id="fname" maxlength="30" placeholder="PC di casa"></label>
+    <label class="chk"><input type="checkbox" id="fsave" checked><span>Ricorda questo PC sul telefono</span></label>
+    <p id="ferr" class="err" role="alert"></p>
+    <button class="go">Collegati</button>
+  </form>
+</main>
+
+<div id="sess" hidden>
+  <div id="stage"><canvas id="cv"></canvas><svg id="cur" viewBox="-16 -16 32 32" style="display:none"><path id="curp"/></svg></div>
+  <textarea id="kin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Scrivi sul PC"></textarea>
+  <div id="wait"><svg class="mark"><use href="#i-mark"/></svg><p id="wtext" role="status"></p><div class="row"><button id="wretry" hidden>Riprova</button><button id="wcancel">Annulla</button></div></div>
+  <div id="keys" hidden></div>
+  <div id="panel" hidden></div>
+  <div id="veil" hidden></div>
+  <nav id="menu" aria-label="Comandi" hidden>
+    <button data-a="kbd"><svg><use href="#i-kbd"/></svg><span>Tastiera</span></button>
+    <button data-a="keys"><svg><use href="#i-keys"/></svg><span>Esc Ctrl</span></button>
+    <button data-a="pcs"><svg><use href="#i-pcs"/></svg><span>PC</span></button>
+    <button data-a="mon"><svg><use href="#i-mon"/></svg><span id="monl">Monitor</span></button>
+    <button data-a="mode"><svg><use id="modei" href="#i-pad"/></svg><span id="model">Mouse</span></button>
+    <button data-a="cmd"><svg><use href="#i-cmd"/></svg><span>Azioni</span></button>
+    <button data-a="files"><svg><use href="#i-dir"/></svg><span>File</span></button>
+    <button data-a="more"><svg><use href="#i-more"/></svg><span>Opzioni</span></button>
+    <button data-a="quit"><svg><use href="#i-x"/></svg><span>Esci</span></button>
+  </nav>
+  <button id="fab" aria-label="Apri i comandi" aria-expanded="false" hidden><svg class="mark"><use href="#i-mark"/></svg><svg class="x"><use href="#i-x"/></svg></button>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="edit"><label>Nome del PC<input id="editn" maxlength="30"></label><div class="row"><button id="editx" class="warn">Rimuovi</button><button id="edity" class="go">Salva</button></div></dialog>
+<dialog id="ask"><p id="askt"></p><div class="row"><button id="askn">Annulla</button><button id="asky" class="go"></button></div></dialog>
+<input type="file" id="pick" multiple hidden>
+<script src="compat.js"></script>
+<script src="link.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

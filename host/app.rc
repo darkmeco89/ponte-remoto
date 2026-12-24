@@ -1,0 +1,15 @@
+#include <windows.h>
+1 ICON "icona.ico"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 1,4,0,0
+PRODUCTVERSION 1,4,0,0
+BEGIN
+  BLOCK "StringFileInfo" BEGIN BLOCK "041004B0" BEGIN
+    VALUE "FileDescription", "Ponte Remoto"
+    VALUE "ProductName", "Ponte Remoto"
+    VALUE "FileVersion", "1.4.0"
+    VALUE "OriginalFilename", "PonteRemoto.exe"
+  END END
+  BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x410, 1200 END
+END

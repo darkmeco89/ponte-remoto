@@ -1,0 +1,31 @@
+# Scansiona i file di una release pubblicata e aggiunge i risultati alle note.
+# Serve il segreto VT_API_KEY (Settings > Secrets and variables > Actions). I file inviati diventano
+# disponibili a VirusTotal e ai suoi partner: qui sono gia' pubblici.
+name: VirusTotal
+on:
+  release: {types: [published]}
+  workflow_dispatch:
+    inputs:
+      tag: {description: 'Tag della release', required: true}
+permissions: {contents: read}
+jobs:
+  scansione:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions: {contents: write}
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+      VT_API_KEY: ${{ secrets.VT_API_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - if: env.VT_API_KEY == ''
+        run: echo "::notice::VT_API_KEY non impostata, scansione saltata"
+      - if: env.VT_API_KEY != ''
+        run: |
+          mkdir file && gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir file --pattern '*.exe' --pattern '*.apk'
+          .github/script/virustotal.sh file/* | tee esito.md
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body -q .body | sed '/^## VirusTotal/,$d' > note.md
+          cat esito.md >> note.md
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file note.md

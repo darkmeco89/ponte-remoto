@@ -1,0 +1,80 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Guida al codice</title><link rel="stylesheet" href="stile.css"></head><body><h1>Guida al codice</h1><p class="sub">Com'è fatto il programma, file per file, e come modificarlo</p>
+<h2>Le due metà</h2>
+<table><tr><th>Cartella</th><th>Cosa contiene</th><th>Linguaggi</th></tr>
+<tr><td><code>host/</code></td><td>Il programma per il PC</td><td>Go per rete e logica, C++ per Windows</td></tr>
+<tr><td><code>android/</code></td><td>L'app per il telefono</td><td>JavaScript, HTML, CSS; Java per il contenitore</td></tr>
+<tr><td><code>grafica/</code></td><td>L'icona originale</td><td>SVG</td></tr></table>
+<p>In tutto circa 6.000 righe. Per iniziare a leggere segui quest'ordine: <code>engine.go</code>, <code>session.go</code>, poi <code>link.js</code> e <code>app.js</code>.</p>
+<h2>Il programma per PC</h2>
+<table><tr><th>File</th><th>Compito</th><th>Da guardare</th></tr>
+<tr><td><code>main.go</code></td><td>Punto di partenza. Sceglie fra finestra, servizio, motore, installazione. Collega i pulsanti alle azioni.</td><td><code>main</code>, <code>runGUI</code>, <code>command</code></td></tr>
+<tr><td><code>engine.go</code></td><td>Il motore: riceve le richieste, sceglie il collegamento, gestisce i dispositivi collegati.</td><td><code>onSignal</code>, <code>adopt</code>, <code>sharePeers</code>, <code>tunnelLoop</code>, <code>Do</code></td></tr>
+<tr><td><code>session.go</code></td><td>Una sessione aperta: video, mouse, tastiera, posizione del testo, appunti, audio.</td><td><code>runSession</code>, <code>videoLoop</code>, <code>inputLoop</code>, <code>caretLoop</code>, <code>ack</code></td></tr>
+<tr><td><code>crypto.go</code></td><td>Codici, chiavi, handshake, cifratura.</td><td><code>deriveKeys</code>, <code>serverHandshake</code>, <code>SecureConn</code></td></tr>
+<tr><td><code>signal.go</code></td><td>I servizi pubblici per trovarsi.</td><td><code>defaultBrokers</code>, <code>addMQTT</code>, <code>addNtfy</code></td></tr>
+<tr><td><code>transport.go</code></td><td>Le due strade, WebRTC e WebSocket, dietro la stessa interfaccia.</td><td><code>Transport</code>, <code>answerOffer</code></td></tr>
+<tr><td><code>upnp.go</code></td><td>Apre e richiude la porta sul router per il collegamento diretto.</td><td><code>Discover</code>, <code>Map</code></td></tr>
+<tr><td><code>tunnel.go</code></td><td>Scarica, verifica e avvia <code>cloudflared</code>.</td><td><code>Prepare</code>, <code>Open</code></td></tr>
+<tr><td><code>files.go</code></td><td>Elenco cartelle, invio e ricezione file.</td><td><code>list</code>, <code>sendFile</code>, <code>chunk</code></td></tr>
+<tr><td><code>service.go</code></td><td>Accesso completo: installazione, servizio, Ctrl+Alt+Canc.</td><td><code>install</code>, <code>superviseAgent</code>, <code>startInSession</code></td></tr>
+<tr><td><code>pipe.go</code></td><td>Dialogo locale fra finestra e servizio.</td><td><code>listenPipe</code>, <code>dialPipe</code></td></tr>
+<tr><td><code>config.go</code>, <code>win.go</code></td><td>Impostazioni protette da Windows, cartelle, avvio automatico.</td><td><code>loadConfig</code>, <code>protect</code></td></tr>
+<tr><td><code>native.cpp</code></td><td>Cattura, H.264, mouse, tasti, appunti, audio.</td><td><code>cap_grab</code>, <code>cap_encode</code>, <code>caret_get</code>, <code>desk_sync</code></td></tr>
+<tr><td><code>gui.cpp</code></td><td>Disegna la finestra e il riquadro di sessione.</td><td><code>paintMain</code>, <code>paintBar</code>, <code>act</code></td></tr>
+<tr><td><code>testbuild_*.go</code></td><td>Agganci per le prove automatiche, esclusi dalla versione definitiva.</td><td></td></tr></table>
+<h2>L'app per il telefono</h2>
+<p>In <code>android/app/src/main/</code>:</p>
+<table><tr><th>File</th><th>Compito</th><th>Da guardare</th></tr>
+<tr><td><code>assets/link.js</code></td><td>La parte telefonica del collegamento: gemella di <code>crypto.go</code>, <code>signal.go</code> e <code>transport.go</code>.</td><td><code>connect</code>, <code>Channel</code>, <code>BROKERS</code></td></tr>
+<tr><td><code>assets/app.js</code></td><td>Schermate, video, gesti, tastiera, pannelli, file, audio.</td><td><code>warmUp</code>, <code>openMenu</code>, <code>seekText</code>, <code>goDirect</code>, <code>PANELS</code></td></tr>
+<tr><td><code>assets/compat.js</code></td><td>Aggiunge le funzioni mancanti sui telefoni con WebView vecchia.</td><td></td></tr>
+<tr><td><code>assets/index.html</code><br><code>assets/style.css</code></td><td>Struttura e aspetto. I colori sono nella prima riga del CSS.</td><td></td></tr>
+<tr><td><code>MainActivity.java</code></td><td>Contenitore Android: schermo intero, appunti, salvataggio in Download.</td><td><code>Bridge</code></td></tr></table>
+<h2>Come parlano fra loro</h2>
+<p>Dopo la cifratura, il primo byte di ogni messaggio dice di che tipo è:</p>
+<table><tr><th>Byte</th><th>Direzione</th><th>Contenuto</th></tr>
+<tr><td><code>J</code></td><td>entrambe</td><td>Comando in JSON; il campo <code>t</code> è il nome</td></tr>
+<tr><td><code>V</code></td><td>PC → telefono</td><td>Fotogramma: codec, chiave, numero, dimensioni, posizione del puntatore, dati</td></tr>
+<tr><td><code>A</code></td><td>telefono → PC</td><td>Conferma di un fotogramma</td></tr>
+<tr><td><code>C</code></td><td>PC → telefono</td><td>Solo puntatore: posizione e forma</td></tr>
+<tr><td><code>S</code></td><td>PC → telefono</td><td>40 ms di audio (IMA ADPCM, 24 kHz)</td></tr>
+<tr><td><code>F</code></td><td>entrambe</td><td>Un pezzo di file</td></tr></table>
+<table><tr><th>Comando JSON</th><th>Significato</th></tr>
+<tr><td><code>view</code></td><td>Qualità, monitor, fotogrammi, audio (<code>mon: -1</code> = tutti)</td></tr>
+<tr><td><code>mm</code>, <code>mr</code></td><td>Mouse: posizione assoluta da 0 a 1, spostamento relativo</td></tr>
+<tr><td><code>mb</code>, <code>wh</code></td><td>Pulsante del mouse, rotella</td></tr>
+<tr><td><code>vk</code>, <code>tap</code>, <code>text</code></td><td>Tasto premuto o rilasciato, combinazione, testo</td></tr>
+<tr><td><code>caret</code></td><td>Posizione del cursore di scrittura (il telefono la chiede, il PC la invia)</td></tr><tr><td><code>peers</code>, <code>drop</code></td><td>Elenco dei dispositivi collegati, scollega uno di loro</td></tr><tr><td><code>clip</code></td><td>Appunti</td></tr><tr><td><code>cmd</code></td><td><code>lock</code>, <code>sas</code>, <code>restart</code>, <code>shutdown</code></td></tr>
+<tr><td><code>ls</code>, <code>get</code>, <code>put</code>, <code>cancel</code></td><td>File</td></tr><tr><td><code>ping</code>, <code>pause</code>, <code>kf</code></td><td>Controllo linea, app in secondo piano, richiesta di un fotogramma completo</td></tr></table>
+<h2>Modifiche facili</h2>
+<h3>Cambiare i colori</h3>
+<p>Telefono: prima riga di <code>style.css</code>. PC: le costanti <code>INK</code>, <code>DECK</code>, <code>LAMP</code> all'inizio di <code>gui.cpp</code>.</p>
+<h3>Aggiungere una combinazione di tasti</h3>
+<p>In <code>app.js</code>, dentro <code>PANELS.cmd</code>. Il PC non va toccato:</p>
+<pre>c('Ripristina', { ch: 'y' }, [0x11])   // Ctrl+Y: 0x10 Maiusc, 0x11 Ctrl, 0x12 Alt, 0x5B Win</pre>
+<h3>Cambiare la qualità</h3>
+<p>In <code>app.js</code>, riga <code>QUAL</code>: nome, punti massimi per lato, kbit/s massimi.</p>
+<h3>Aggiungere un comando per il PC</h3>
+<p>Un caso in <code>command</code> di <code>session.go</code>, per esempio per aprire la calcolatrice:</p>
+<pre>case "calcolatrice":
+	run(sysExe("calc.exe"))</pre>
+<p>Poi un pulsante in <code>PANELS.more</code>:</p>
+<pre>but('Calcolatrice', () => send({ t: 'cmd', name: 'calcolatrice' }))</pre>
+<div class="att"><b>Attenzione:</b> con l'Accesso completo i programmi avviati così hanno i permessi di sistema. Non aggiungere mai un comando che esegua testo libero ricevuto dal telefono.</div>
+<h3>Server tuoi</h3>
+<p>Per non dipendere dai servizi pubblici puoi usare un tuo broker MQTT con WebSocket sicuro. Cambia <code>defaultBrokers</code> in <code>signal.go</code> e <code>BROKERS</code> in <code>link.js</code>: devono avere almeno un indirizzo in comune. Per un server TURN cambia <code>ice</code> in <code>config.json</code> e <code>STUN</code> in <code>link.js</code>.</p>
+<div class="nota"><b>Se cambi la cifratura</b>, modifica insieme <code>crypto.go</code> e <code>link.js</code>, poi aggiorna exe e apk: due versioni diverse non si capiscono.</div>
+<h2>Ricompilare</h2>
+<p>Serve Linux, anche dentro Windows con WSL (Ubuntu 24.04). Installa Go dal sito ufficiale (il file <code>host/go.mod</code> indica la versione), poi:</p>
+<pre>sudo apt install g++-mingw-w64-x86-64-posix nasm make git openjdk-17-jdk zip</pre>
+<pre>cd host && ./compila.sh</pre>
+<p>La prima volta lo script scarica e compila anche OpenH264, controllando che sia la versione prevista. A parità di strumenti l'exe risulta identico byte per byte.</p>
+<p>Per l'apk installa l'SDK Android con <code>platforms;android-35</code> e <code>build-tools;35.0.0</code>, copia la cartella <code>firma</code> dentro <code>android</code> e lancia:</p>
+<pre>cd android && ANDROID_SDK=/percorso/sdk VERSION_CODE=9 VERSION_NAME=1.5 ./compila.sh</pre>
+<p>I risultati finiscono in <code>dist</code>. A ogni aggiornamento aumenta <code>VERSION_CODE</code> e, in <code>main.go</code>, <code>buildNo</code> e <code>appVer</code>: così il servizio installato si aggiorna da solo.</p>
+<div class="att"><b>Conserva la cartella firma.</b> Contiene la chiave che identifica la tua app. Se la perdi, per aggiornare dovrai disinstallare e reinstallare. Se la ottiene un altro, può creare finti aggiornamenti.</div>
+<h2>Componenti di altri</h2>
+<table><tr><th>Componente</th><th>A cosa serve</th><th>Licenza</th></tr>
+<tr><td>OpenH264 (Cisco)</td><td>Compressione video</td><td>BSD</td></tr><tr><td>Pion WebRTC</td><td>Collegamento diretto</td><td>MIT</td></tr><tr><td>Eclipse Paho</td><td>MQTT</td><td>EPL 2.0 / EDL 1.0</td></tr><tr><td>goupnp</td><td>Dialogo con il router</td><td>BSD</td></tr><tr><td>Gorilla WebSocket</td><td>Collegamento di riserva</td><td>BSD</td></tr><tr><td>cloudflared</td><td>Tunnel, scaricato a parte</td><td>Apache 2.0</td></tr></table>
+<p>Se un giorno vorrai distribuire il programma ad altri, includi i testi di queste licenze e informati sui brevetti H.264.</p>
+</body></html>

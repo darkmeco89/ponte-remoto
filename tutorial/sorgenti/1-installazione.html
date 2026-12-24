@@ -1,0 +1,39 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Installazione</title><link rel="stylesheet" href="stile.css"></head><body><h1>Installazione</h1><p class="sub">Ponte Remoto: dal primo avvio al primo collegamento</p>
+<h2>Cosa ti serve</h2>
+<table><tr><th>File</th><th>Dove va</th><th>Requisiti</th></tr>
+<tr><td><code>PonteRemoto.exe</code></td><td>Sul PC da controllare</td><td>Windows 10 o 11 a 64 bit</td></tr>
+<tr><td><code>PonteRemoto.apk</code></td><td>Sul telefono</td><td>Android 8 o successivo</td></tr></table>
+<p>Non servono account, abbonamenti, porte aperte sul router o un tuo server. PC e telefono devono solo avere Internet.</p>
+<h2>Sul PC</h2>
+<ol><li>Crea una cartella, per esempio <code>C:\PonteRemoto</code>, copiaci l'exe e aprilo.</li>
+<li>Può comparire "Windows ha protetto il PC", perché il programma non ha una firma digitale a pagamento. Premi <b>Ulteriori informazioni</b> e poi <b>Esegui comunque</b>. Fallo solo con la tua copia.</li>
+<li>Se il firewall chiede il permesso, scegli <b>Consenti accesso</b>.</li>
+<li>Aspetta il pallino verde con la scritta <b>Pronto</b>. Trovi ID e password nel riquadro.</li></ol>
+<div class="foto"><figure><img src="img/pc.png">La finestra sul PC</figure><figure><img src="img/home.png">La prima schermata sul telefono</figure></div>
+<h2>Sul telefono</h2>
+<ol><li>Copia l'apk sul telefono, da Drive o via cavo, e aprilo.</li>
+<li>Android chiede di autorizzare l'installazione da questa origine: accetta e torna indietro.</li>
+<li>Apri <b>Ponte Remoto</b>, scrivi ID e password del PC e premi <b>Collegati</b>.</li></ol>
+<p>Il telefono ricorda il PC: la volta dopo basta toccarne il nome.</p>
+<h2>Entrare quando non c'è nessuno davanti al PC</h2>
+<ol><li>Attiva <b>Accesso completo</b> nella finestra sul PC e conferma la richiesta di Windows.</li>
+<li>Lascia attivo <b>Tieni sveglio il PC</b>: un PC sospeso o spento non è raggiungibile.</li>
+<li>Lascia spento <b>Chiedi conferma sul PC</b>, altrimenti qualcuno dovrebbe premere Accetta.</li></ol>
+<table><tr><th></th><th>Senza accesso completo</th><th>Con accesso completo</th></tr>
+<tr><td>Desktop e programmi normali</td><td>Sì</td><td>Sì</td></tr>
+<tr><td>Programmi aperti come amministratore</td><td>Li vedi, ma non li controlli</td><td>Sì</td></tr>
+<tr><td>Finestre UAC, login e blocco schermo</td><td>No</td><td>Sì</td></tr>
+<tr><td>Ctrl+Alt+Canc</td><td>No</td><td>Sì</td></tr>
+<tr><td>Dopo un riavvio, prima del login</td><td>No</td><td>Sì</td></tr></table>
+<div class="nota"><b>Prima di partire:</b> prova dal telefono con il Wi-Fi spento, usando i dati mobili. Poi blocca il PC con Win+L e controlla di riuscire a sbloccarlo da lontano.</div>
+<h2>Altri PC e altri telefoni</h2>
+<ul><li><b>Un altro PC:</b> copia ed esegui l'exe anche lì. Ha un ID e una password suoi: aggiungili nell'app da "Collega un altro PC".</li>
+<li><b>Un altro telefono o tablet:</b> installa l'apk e scrivi gli stessi ID e password del PC. Possono essere collegati insieme fino a 5 dispositivi.</li></ul>
+<h2>Aggiornare, anche da lontano</h2>
+<ol><li><b>Prima il telefono:</b> apri il nuovo apk e conferma, senza disinstallare. I PC salvati restano.</li>
+<li><b>Poi il PC, anche collegato dal telefono:</b> scarica lo zip con il nuovo exe, estrailo e aprilo. <b>Non chiudere il vecchio programma:</b> il nuovo prende il suo posto da solo.</li>
+<li>Il collegamento si interrompe per qualche secondo e il telefono si ricollega. ID e password non cambiano.</li></ol>
+<p>Se usi l'Accesso completo, Windows chiede conferma: accetta e aspetta la riconnessione. Tieni il nuovo exe in una cartella stabile, non in Download, soprattutto se usi "Avvia con Windows".</p>
+<h2>Disinstallare</h2>
+<p>Spegni <b>Accesso completo</b> e <b>Avvia con Windows</b>, esci dal programma dall'icona vicino all'orologio, poi cancella l'exe, la cartella <code>%APPDATA%\PonteRemoto</code> e, se c'è, <code>C:\Program Files\Ponte Remoto</code>.</p>
+</body></html>

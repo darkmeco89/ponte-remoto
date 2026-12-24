@@ -1,0 +1,15 @@
+# Mai nella repo: chiave di firma, impostazioni personali, file generati
+android/firma/
+*.jks
+*.keystore
+password.txt
+config.json
+registro.txt
+.env
+dist/
+android/build/
+*.exe
+*.apk
+*.idsig
+host/risorse_windows_amd64.syso
+host/third_party/openh264/libopenh264.a

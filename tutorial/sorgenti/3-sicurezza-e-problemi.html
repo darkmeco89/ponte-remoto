@@ -1,0 +1,36 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Sicurezza e soluzione dei problemi</title><link rel="stylesheet" href="stile.css"></head><body><h1>Sicurezza e soluzione dei problemi</h1><p class="sub">Cosa proteggere, cosa controllare se qualcosa non va</p>
+<h2>Le regole da ricordare</h2>
+<ul><li>Chi ha ID e password <b>controlla il tuo PC</b>. Non mandarli in chat e non fotografarli. Nessuna assistenza telefonica ha motivo di chiederteli.</li>
+<li>Ogni dispositivo collegato ha gli stessi poteri degli altri. Dai i codici solo a chi vuoi davvero far entrare; per togliere l'accesso a qualcuno non basta scollegarlo: premi <b>Crea nuova password</b>.</li>
+<li>Usa il programma solo su PC tuoi o con il permesso esplicito del proprietario.</li>
+<li>Se perdi il telefono, premi <b>Crea nuova password</b> sul PC: tutti i telefoni abbinati smettono subito di funzionare.</li>
+<li>Metti un blocco schermo sul telefono: l'app salva i codici per collegarsi con un tocco.</li>
+<li>Per chiudere ogni accesso, spegni <b>Accetta collegamenti</b>.</li>
+<li>Non caricare in cartelle condivise la chiave di firma dell'apk né il file <code>config.json</code>.</li></ul>
+<h2>Come sei protetto</h2>
+<ul><li>Per il collegamento diretto il PC chiede al router di aprire una porta (UPnP) e la richiude a fine sessione. Su quella porta risponde solo a chi ha già superato la verifica cifrata. Per non usarlo metti <code>"upnp": false</code> in <code>config.json</code>.</li><li>Per collegarsi subito il PC tiene sempre pronto un indirizzo di riserva su Internet. L'indirizzo è casuale, non è pubblicato e senza la password non risponde. Per spegnerlo metti <code>"rapido": false</code> in <code>config.json</code>: il collegamento sui dati mobili sarà più lento.</li><li>La password è casuale, di 12 caratteri: circa 59 bit, cioè oltre 700 milioni di miliardi di combinazioni. In più ogni tentativo richiede 600.000 passaggi di calcolo.</li>
+<li>La password non viene mai trasmessa.</li>
+<li>Schermo, tasti e file viaggiano cifrati con AES-256 da un dispositivo all'altro. I servizi intermedi vedono solo dati illeggibili, il tuo indirizzo IP e gli orari.</li>
+<li>Ogni collegamento usa chiavi nuove, buttate alla fine.</li></ul>
+<h2>Se non si collega</h2>
+<table><tr><th>Cosa vedi</th><th>Cosa fare</th></tr>
+<tr><td>"PC non trovato"</td><td>Controlla che il PC sia acceso e non sospeso e che la finestra dica "Pronto". Riscrivi la password: per sicurezza una password errata dà lo stesso messaggio di un PC spento.</td></tr>
+<tr><td>Il PC resta su "Collegamento a Internet in corso"</td><td>Manca Internet, oppure firewall o antivirus bloccano il programma. Aggiungi un'eccezione.</td></tr>
+<tr><td>"Questa rete blocca il collegamento"</td><td>Non riescono né il percorso diretto né la riserva. Prova un'altra rete. Al primo uso il PC deve scaricare il programma del tunnel, circa 56 MB: lascialo acceso qualche minuto.</td></tr>
+<tr><td>L'app chiede di aggiornare WebView</td><td>Aggiorna "Android System WebView" e Chrome dal Play Store, poi riapri.</td></tr>
+<tr><td>Collegamento lento a partire</td><td>Aggiorna sia l'exe sia l'apk alla stessa versione. Dopo l'accensione del PC aspetta un minuto: il collegamento di riserva si sta preparando. In Opzioni, in fondo, leggi quanto ha impiegato e quale strada usa.</td></tr>
+<tr><td>Ritardo quando scrivi</td><td>Apri Opzioni e leggi l'ultima riga. "rete" è il viaggio di andata e ritorno, "PC" il lavoro del computer. Se il collegamento è "riserva" e la rete supera 80 ms, attiva UPnP nelle impostazioni del router di casa: spesso fa riuscire quello diretto.</td></tr>
+<tr><td>Schermo nero o blocchi</td><td>Opzioni → Video compatibile. Se il PC è bloccato, serve l'Accesso completo.</td></tr>
+<tr><td>I clic non funzionano in alcune finestre</td><td>Sono finestre di amministratore: attiva Accesso completo.</td></tr>
+<tr><td>Un monitor non compare</td><td>È spento o disattivato in Windows. L'elenco si aggiorna da solo in un paio di secondi.</td></tr>
+<tr><td>Un gioco a schermo intero è nero</td><td>Usa la modalità "finestra senza bordi" del gioco.</td></tr>
+<tr><td>Non si sente l'audio</td><td>Opzioni → Ascolta audio, poi alza il volume multimediale del telefono. Sul PC deve esserci un'uscita audio attiva.</td></tr>
+<tr><td>Un film protetto appare nero</td><td>È la protezione anticopia: vale per tutti i programmi di controllo remoto.</td></tr></table>
+<h2>Limiti da conoscere</h2>
+<ul><li>Il telefono non può accendere un PC spento.</li>
+<li>Si collegano al massimo 5 dispositivi insieme. Per cambiare il numero modifica <code>"dispositivi"</code> in <code>config.json</code> a programma chiuso; con 1 se ne accetta uno solo.</li>
+<li>I servizi pubblici usati per trovarsi e il tunnel di Cloudflare sono gratuiti e senza garanzie. Se ti serve continuità, vedi "Server tuoi" nella guida 5.</li>
+<li>Il telefono non può riavviare il PC se il disco chiede un PIN BitLocker all'accensione: resterebbe fermo lì.</li></ul>
+<h2>Dove sono i registri</h2>
+<p><code>%APPDATA%\PonteRemoto\registro.txt</code> elenca accessi ed errori. Con l'Accesso completo il file è in <code>C:\Program Files\Ponte Remoto\dati</code> e servono i permessi di amministratore per aprirlo.</p>
+</body></html>
