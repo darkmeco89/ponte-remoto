@@ -1,5 +1,6 @@
-# Con un tag "v*" compila l'exe, ne attesta la provenienza e prepara una release in bozza.
-# L'apk si aggiunge a mano: la chiave di firma non lascia mai chi la possiede.
+# Con un tag "v*" (anche creato pubblicando una release dal sito) compila l'exe, ne attesta la
+# provenienza e lo aggiunge alla release. Se la release non esiste ne prepara una in bozza.
+# L'apk si carica a mano: la chiave di firma non lascia mai chi la possiede.
 name: Rilascio
 on:
   push: {tags: ['v*']}
@@ -16,10 +17,16 @@ jobs:
         with: {go-version-file: host/go.mod, cache: false}
       - run: sudo apt-get update -q && sudo apt-get install -yq g++-mingw-w64-x86-64-posix nasm
       - run: ./host/compila.sh
-      - run: cd dist && sha256sum PonteRemoto.exe | tee SHA256SUMS.txt
       - if: ${{ !github.event.repository.private }}
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with: {subject-path: dist/PonteRemoto.exe}
-      - name: Release in bozza
+      - name: Aggiunge i file alla release
         env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ github.ref_name }}'}
-        run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "Ponte Remoto ${TAG#v}" --notes "Impronte in SHA256SUMS.txt. Come verificare i file e' spiegato nel README." dist/PonteRemoto.exe dist/SHA256SUMS.txt
+        run: |
+          cd dist
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "Ponte Remoto ${TAG#v}" --notes "Come verificare i file è spiegato nel README."
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' || echo "::notice::apk non ancora presente nella release"
+          sha256sum *.exe *.apk 2>/dev/null | tee SHA256SUMS.txt || true
+          grep -q PonteRemoto.exe SHA256SUMS.txt
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber PonteRemoto.exe SHA256SUMS.txt

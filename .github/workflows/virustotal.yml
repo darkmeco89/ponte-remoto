@@ -1,20 +1,21 @@
-# Scansiona i file di una release pubblicata e aggiunge i risultati alle note.
+# Scansiona i file della release appena completata e aggiunge i risultati alle note.
 # Serve il segreto VT_API_KEY (Settings > Secrets and variables > Actions). I file inviati diventano
 # disponibili a VirusTotal e ai suoi partner: qui sono gia' pubblici.
 name: VirusTotal
 on:
-  release: {types: [published]}
+  workflow_run: {workflows: [Rilascio], types: [completed]}
   workflow_dispatch:
     inputs:
       tag: {description: 'Tag della release', required: true}
 permissions: {contents: read}
 jobs:
   scansione:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions: {contents: write}
     env:
-      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      TAG: ${{ github.event.workflow_run.head_branch || inputs.tag }}
       GH_TOKEN: ${{ github.token }}
       VT_API_KEY: ${{ secrets.VT_API_KEY }}
     steps:

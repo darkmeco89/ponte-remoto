@@ -1,5 +1,7 @@
 # Ponte Remoto
 
+[![Controlli](https://github.com/darkmeco89/ponte-remoto/actions/workflows/controlli.yml/badge.svg)](https://github.com/darkmeco89/ponte-remoto/actions/workflows/controlli.yml)
+
 Controlla i tuoi PC Windows dai tuoi telefoni Android, da qualsiasi rete. Senza account, senza abbonamento e senza un server da gestire.
 
 *Remote control for your own Windows PCs from Android. Direct WebRTC when possible, end-to-end encrypted, no account needed. Docs are in Italian.*
@@ -49,7 +51,7 @@ Get-FileHash .\PonteRemoto.exe -Algorithm SHA256
 gh attestation verify PonteRemoto.exe --repo darkmeco89/ponte-remoto
 ```
 
-**Ricompilazione.** La compilazione è riproducibile: a parità di strumenti `host/compila.sh` produce lo stesso file, byte per byte.
+**Ricompilazione.** La compilazione è riproducibile: a parità di strumenti `host/compila.sh` produce lo stesso file, byte per byte. L'impronta compare anche nel registro di ogni controllo automatico (*Actions → Controlli*), così puoi confrontarla con quella della release.
 
 **Firma dell'apk.** Il certificato deve avere questa impronta SHA-256:
 
