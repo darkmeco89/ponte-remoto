@@ -16,7 +16,7 @@ Controlla i tuoi PC Windows dai tuoi telefoni Android, da qualsiasi rete. Senza 
 
 ## Installazione
 
-1. Scarica exe e apk **solo** dalla pagina *Releases* di questa repo e [verificali](#verifica-quello-che-scarichi).
+1. Scarica **[PonteRemoto.exe](https://github.com/darkmeco89/ponte-remoto/raw/main/scarica/PonteRemoto.exe)** e **[PonteRemoto.apk](https://github.com/darkmeco89/ponte-remoto/raw/main/scarica/PonteRemoto.apk)** solo da questa repo, poi [verificali](#verifica-quello-che-scarichi).
 2. Apri `PonteRemoto.exe` sul PC (Windows 10/11 a 64 bit). Non ha una firma digitale a pagamento, quindi SmartScreen avvisa.
 3. Installa `PonteRemoto.apk` sul telefono (Android 8 o successivo) e scrivi ID e password mostrati sul PC.
 
@@ -39,19 +39,19 @@ Usalo solo su PC tuoi o con il permesso esplicito del proprietario.
 
 ## Verifica quello che scarichi
 
-**Impronta.** Confronta il risultato con `SHA256SUMS.txt` nella release:
+**Impronta.** Confronta il risultato con [`scarica/SHA256SUMS.txt`](scarica/SHA256SUMS.txt):
 
 ```powershell
 Get-FileHash .\PonteRemoto.exe -Algorithm SHA256
 ```
 
-**Provenienza.** L'exe è compilato da GitHub, non sul computer di qualcuno. Con la [CLI di GitHub](https://cli.github.com) puoi controllare da quale repo e commit viene:
+**Provenienza.** L'exe allegato a una *release* è compilato da GitHub. Con la [CLI di GitHub](https://cli.github.com) puoi controllare da quale repo e commit viene:
 
 ```bash
 gh attestation verify PonteRemoto.exe --repo darkmeco89/ponte-remoto
 ```
 
-**Ricompilazione.** La compilazione è riproducibile: a parità di strumenti `host/compila.sh` produce lo stesso file, byte per byte. L'impronta compare anche nel registro di ogni controllo automatico (*Actions → Controlli*), così puoi confrontarla con quella della release.
+**Ricompilazione.** La compilazione è riproducibile: a parità di strumenti `host/compila.sh` produce lo stesso file, byte per byte. L'impronta compare anche nel registro di ogni controllo automatico (*Actions → Controlli*), che la confronta con il file pubblicato in `scarica/`.
 
 **Firma dell'apk.** Il certificato deve avere questa impronta SHA-256:
 
@@ -83,6 +83,7 @@ L'apk si compila con `android/compila.sh`, impostando `ANDROID_SDK`. La prima vo
 |---|---|
 | `host/` | Programma per il PC: Go per rete e logica, C++ per Windows |
 | `android/` | App: interfaccia web in `assets`, contenitore in Java |
+| `scarica/` | Exe e apk pronti, con le impronte |
 | `tutorial/` | Guide in PDF e i loro sorgenti |
 
 La [guida al codice](tutorial) spiega ogni file. Nome, grafica e codice sono originali; il progetto non è collegato ad altri prodotti di controllo remoto.

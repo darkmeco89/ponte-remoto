@@ -20,6 +20,11 @@ jobs:
           if git grep -nE 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}' -- . ':!.github'; then exit 1; fi
       - run: sudo apt-get update -q && sudo apt-get install -yq g++-mingw-w64-x86-64-posix nasm
       - run: ./host/compila.sh
+      - name: L'exe pubblicato nasce da questo codice
+        run: |
+          (cd scarica && sha256sum -c SHA256SUMS.txt)
+          if cmp dist/PonteRemoto.exe scarica/PonteRemoto.exe; then echo "::notice::exe pubblicato identico a quello compilato qui"
+          else echo "::warning::il codice e' cambiato dopo l'ultimo exe pubblicato in scarica/"; fi
       - name: go vet e moduli
         working-directory: host
         run: |

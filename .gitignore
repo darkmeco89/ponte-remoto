@@ -11,5 +11,8 @@ android/build/
 *.exe
 *.apk
 *.idsig
+# Le versioni pubblicate
+!scarica/PonteRemoto.exe
+!scarica/PonteRemoto.apk
 host/risorse_windows_amd64.syso
 host/third_party/openh264/libopenh264.a
